@@ -34,11 +34,11 @@
         </div>
       </div>
       <nav class="top-actions" aria-label="App">
-        <button type="button" class="ghost-btn" id="export-btn" aria-label="Export" title="Export your habits as a file"><span data-icon="download"></span><span class="hide-sm">Export</span></button>
-        <button type="button" class="ghost-btn" id="import-btn" aria-label="Import" title="Import habits from a file"><span data-icon="upload"></span><span class="hide-sm">Import</span></button>
+        <button type="button" class="ghost-btn" id="export-btn" aria-label="Export" title="Export your habits as a file"><span data-icon="download"></span><span>Export</span></button>
+        <button type="button" class="ghost-btn" id="import-btn" aria-label="Import" title="Import habits from a file"><span data-icon="upload"></span><span>Import</span></button>
         <input type="file" id="import-file" accept="application/json,.json" hidden />
         <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch theme"></button>
-        <button type="button" class="primary-btn" id="add-btn" aria-label="New habit" aria-keyshortcuts="N"><span data-icon="plus"></span><span>New habit</span></button>
+        <button type="button" class="primary-btn" id="add-btn" aria-label="New habit" aria-keyshortcuts="N"><span data-icon="plus"></span><span class="hide-sm">New habit</span></button>
       </nav>
     </header>
 
@@ -91,7 +91,7 @@
             <div>
               <dt>This week</dt>
               <dd id="week-rate">0%</dd>
-              <dd class="subtle small" id="week-rate-note">of weekly targets</dd>
+              <dd class="subtle small" id="week-rate-note">targets met</dd>
             </div>
             <div>
               <dt>Longest streak</dt>
@@ -121,10 +121,11 @@
 
     <footer class="footer">
       <p>
-        <kbd>N</kbd> new habit <span aria-hidden="true">·</span> <kbd>1</kbd>–<kbd>9</kbd> tick a habit for today
-        <span aria-hidden="true">·</span> arrow keys move around the week grid <span aria-hidden="true">·</span> data stays in
+        <span class="keys"><kbd>N</kbd> new habit <span aria-hidden="true">·</span> <kbd>1</kbd>–<kbd>9</kbd> tick a habit for today
+        <span aria-hidden="true">·</span> </span>arrow keys move around the week grid <span aria-hidden="true">·</span> data stays in
         this browser
       </p>
+      <p><button type="button" class="link-btn" id="shortcuts-btn" aria-pressed="true">Turn keyboard shortcuts off</button></p>
     </footer>
 
     <dialog id="habit-dialog" aria-labelledby="habit-dialog-title">

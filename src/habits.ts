@@ -120,8 +120,13 @@ export function weekProgress(
   today: DayKey,
   weekStartsOn: 0 | 1,
 ): { count: number; target: number; met: boolean } {
-  const count = countInWeek(new Set(habit.done), weekStart(today, weekStartsOn));
-  const target = Math.min(7, habit.target);
+  const start = weekStart(today, weekStartsOn);
+  const count = countInWeek(new Set(habit.done), start);
+  let target = Math.min(7, habit.target);
+  // A daily habit made part-way through a week is only asked for the days from its first day on.
+  if (isDaily(habit) && habit.createdAt && diffDays(habit.createdAt, start) > 0) {
+    target = Math.max(1, 7 - diffDays(habit.createdAt, start));
+  }
   return { count, target, met: count >= target };
 }
 

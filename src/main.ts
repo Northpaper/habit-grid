@@ -30,7 +30,7 @@ import {
 import { icons } from './icons';
 import { loadJSON, loadString, saveJSON, saveString } from './storage';
 
-const KEY = { data: 'habit-grid:data', theme: 'habit-grid:theme' };
+const KEY = { data: 'habit-grid:data', theme: 'habit-grid:theme', shortcuts: 'habit-grid:shortcuts' };
 
 interface Store {
   version: 1;
@@ -240,7 +240,13 @@ function renderBoard(): void {
     const dot = make('span', 'dot');
     dot.setAttribute('aria-hidden', 'true');
     const text = make('span', 'habit-text');
-    text.append(make('span', 'habit-title', habit.name), make('span', 'habit-target', targetLabel(habit.target)));
+    const weekHere = weekProgressFor(habit, start);
+    const targetEl = make('span', 'habit-target', targetLabel(habit.target));
+    // Phones have no Week column: the count moves under the name.
+    const count = make('span', 'target-count', ` · ${weekHere.count}/${weekHere.target}`);
+    if (weekHere.count >= weekHere.target) count.classList.add('met');
+    targetEl.append(count);
+    text.append(make('span', 'habit-title', habit.name), targetEl);
     nameBtn.append(dot, text);
     nameBtn.addEventListener('click', () => openHabitDialog(habit.id));
     th.append(nameBtn);
@@ -261,6 +267,7 @@ function renderBoard(): void {
       b.dataset.habit = habit.id;
       b.dataset.day = day;
       if (day === today) b.classList.add('is-today');
+      if (habit.createdAt && diffDays(day, habit.createdAt) < 0) b.classList.add('before');
       if (future) b.disabled = true;
       b.innerHTML = icons.check;
       b.addEventListener('click', () => toggle(habit.id, day));
@@ -820,8 +827,23 @@ el.boardBody.addEventListener('keydown', (e) => {
   if (handled) e.preventDefault();
 });
 
+// Single-key shortcuts can be turned off (WCAG 2.1.4); the choice is kept with the theme.
+let shortcutsOn = loadString(KEY.shortcuts) !== 'off';
+function renderShortcuts(): void {
+  const b = $<HTMLButtonElement>('shortcuts-btn');
+  b.setAttribute('aria-pressed', String(shortcutsOn));
+  b.textContent = shortcutsOn ? 'Turn keyboard shortcuts off' : 'Turn keyboard shortcuts on';
+  document.querySelectorAll('.footer .keys').forEach((k) => ((k as HTMLElement).hidden = !shortcutsOn));
+}
+$('shortcuts-btn').addEventListener('click', () => {
+  shortcutsOn = !shortcutsOn;
+  saveString(KEY.shortcuts, shortcutsOn ? 'on' : 'off');
+  renderShortcuts();
+});
+renderShortcuts();
+
 document.addEventListener('keydown', (e) => {
-  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || !shortcutsOn) return;
   if (el.habitDialog.open || el.confirmDialog.open) return;
   const target = e.target as HTMLElement | null;
   if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
