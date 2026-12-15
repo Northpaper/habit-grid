@@ -205,12 +205,15 @@ function renderBoard(): void {
   el.empty.hidden = habits.length > 0;
 
   const headRow = make('tr');
+  headRow.setAttribute('role', 'row');
   const corner = make('th', 'col-habit', 'Habit');
   corner.scope = 'col';
+  corner.setAttribute('role', 'columnheader');
   headRow.append(corner);
   for (const day of days) {
     const th = make('th', 'col-day');
     th.scope = 'col';
+    th.setAttribute('role', 'columnheader');
     if (day === today) th.classList.add('is-today');
     const abbr = make('abbr', 'day-name', fmtKey(fmt.weekday, day));
     abbr.title = fmtKey(fmt.long, day);
@@ -219,15 +222,18 @@ function renderBoard(): void {
   }
   const weekTh = make('th', 'col-week', 'Week');
   weekTh.scope = 'col';
+  weekTh.setAttribute('role', 'columnheader');
   headRow.append(weekTh);
   el.boardHead.replaceChildren(headRow);
 
   el.boardBody.replaceChildren();
   habits.forEach((habit, row) => {
     const tr = make('tr');
+    tr.setAttribute('role', 'row');
     tr.style.setProperty('--habit', `var(--c-${habit.color})`);
     const th = make('th', 'habit-cell');
     th.scope = 'row';
+    th.setAttribute('role', 'rowheader');
     const nameBtn = make('button', 'habit-name');
     nameBtn.type = 'button';
     nameBtn.title = `Edit ${habit.name}`;
@@ -243,6 +249,7 @@ function renderBoard(): void {
     const done = new Set(habit.done);
     days.forEach((day, col) => {
       const td = make('td');
+      td.setAttribute('role', 'cell');
       const b = make('button', 'toggle');
       b.type = 'button';
       const isDone = done.has(day);
@@ -263,6 +270,7 @@ function renderBoard(): void {
 
     const progress = weekProgressFor(habit, start);
     const tdWeek = make('td', 'week-cell');
+    tdWeek.setAttribute('role', 'cell');
     const label = make('span', 'week-count', `${progress.count}/${progress.target}`);
     const bar = make('span', 'week-bar');
     bar.setAttribute('aria-hidden', 'true');
@@ -431,7 +439,11 @@ function renderYear(): void {
       `${habit.name}: done on ${count} of the last ${diffDays(today, firstWeek) + 1} days, from ${fmtKey(fmt.short, firstWeek)} to today.`,
     );
     body.append(labels, grid);
-    wrap.append(months, body);
+    // The key sits in the card, in this habit's own colour: each habit has its own, so one shared key would match only one.
+    const legend = make('p', 'legend');
+    legend.setAttribute('aria-hidden', 'true');
+    legend.append(make('span', 'legend-cell'), document.createTextNode('Not done'), make('span', 'legend-cell on'), document.createTextNode('Done'));
+    wrap.append(months, body, legend);
     li.append(info, wrap);
     el.yearList.append(li);
   });
