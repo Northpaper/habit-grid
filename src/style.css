@@ -1362,3 +1362,13 @@ dialog form,
     width: 44px;
   }
 }
+
+/* Narrow phones: the name stays on one line; the logo mark gives way to the words on the buttons. */
+.brand-name {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .brand-mark {
+    display: none;
+  }
+}
