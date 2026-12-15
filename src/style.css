@@ -398,6 +398,7 @@ h2:focus {
   display: none;
 }
 .example-chip button {
+  min-height: 32px;
   border: 0;
   background: transparent;
   color: inherit;
@@ -880,6 +881,12 @@ h2:focus {
 .cell.future {
   visibility: hidden;
 }
+/* Days before the habit existed are not missed days: an empty outline, like the week grid's. */
+.cell.before,
+.legend-cell.before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
 
 .archived {
   margin-top: 16px;
@@ -1284,6 +1291,15 @@ dialog form,
 
 /* ---------- phone: every tap target at least 44 px (WCAG 2.5.5) ---------- */
 @media (max-width: 640px) {
+  /* The habit and confirm dialogs: every control is at least 44 px (the swatch keeps its look inside). */
+  dialog .dialog-actions button,
+  dialog .dialog-head .icon-btn {
+    min-height: 44px;
+  }
+  .swatch {
+    width: 44px;
+    height: 44px;
+  }
   .top-actions .ghost-btn,
   .top-actions .primary-btn,
   .top-actions .icon-btn {
