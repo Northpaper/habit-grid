@@ -460,7 +460,10 @@ function renderYear(): void {
 function measureYearWeeks(): number {
   const wrap = el.yearList.querySelector<HTMLElement>('.year-grid-wrap');
   if (!wrap) return yearWeeks;
-  const available = wrap.clientWidth - 30; // weekday labels column
+  // The room is what the card gives its grid, not the width the grid itself has grown to (which would never shrink).
+  const card = wrap.closest<HTMLElement>('.year-card');
+  const room = card ? card.clientWidth - wrap.getBoundingClientRect().left + card.getBoundingClientRect().left - parseFloat(getComputedStyle(card).paddingRight) : wrap.clientWidth;
+  const available = Math.min(wrap.clientWidth, room) - 30; // weekday labels column
   return Math.max(8, Math.min(53, Math.floor((available + GAP) / (CELL + GAP))));
 }
 
@@ -891,11 +894,17 @@ if (theme === 'light' || theme === 'dark') document.documentElement.dataset.them
 renderTheme();
 render();
 fitYear();
-if ('ResizeObserver' in window) {
+{
+  // The grids are sized from the width they have, whenever it changes: the list's own size, the window (a desktop window,
+  // split screen, a rotated phone) and the visual viewport all say so, and the last one measured wins.
   let frame = 0;
-  new ResizeObserver(() => {
+  const refit = () => {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(fitYear);
-  }).observe(el.yearList);
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(refit).observe(el.yearList);
+  window.addEventListener('resize', refit);
+  window.addEventListener('orientationchange', refit);
+  window.visualViewport?.addEventListener('resize', refit);
 }
 

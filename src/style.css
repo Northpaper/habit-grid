@@ -825,6 +825,8 @@ h2:focus {
 
 .year-grid-wrap {
   min-width: 0;
+  max-width: 100%;
+  overflow-x: auto; /* a safety net: if the grid is ever wider than its card, it scrolls inside the card, not the page */
   align-self: center;
 }
 
