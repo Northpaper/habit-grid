@@ -34,8 +34,8 @@
         </div>
       </div>
       <nav class="top-actions" aria-label="App">
-        <button type="button" class="ghost-btn" id="export-btn" aria-label="Export"><span data-icon="download"></span><span class="hide-sm">Export</span></button>
-        <button type="button" class="ghost-btn" id="import-btn" aria-label="Import"><span data-icon="upload"></span><span class="hide-sm">Import</span></button>
+        <button type="button" class="ghost-btn" id="export-btn" aria-label="Export" title="Export your habits as a file"><span data-icon="download"></span><span class="hide-sm">Export</span></button>
+        <button type="button" class="ghost-btn" id="import-btn" aria-label="Import" title="Import habits from a file"><span data-icon="upload"></span><span class="hide-sm">Import</span></button>
         <input type="file" id="import-file" accept="application/json,.json" hidden />
         <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch theme"></button>
         <button type="button" class="primary-btn" id="add-btn" aria-label="New habit" aria-keyshortcuts="N"><span data-icon="plus"></span><span>New habit</span></button>
@@ -62,10 +62,10 @@
             </div>
           </div>
           <div class="board-wrap">
-            <table class="board" id="board">
+            <table class="board" id="board" role="table">
               <caption class="visually-hidden">Habits done each day this week. Press a day to tick or untick it.</caption>
-              <thead id="board-head"></thead>
-              <tbody id="board-body"></tbody>
+              <thead id="board-head" role="rowgroup"></thead>
+              <tbody id="board-body" role="rowgroup"></tbody>
             </table>
           </div>
           <div class="empty" id="empty" hidden>
@@ -110,7 +110,6 @@
       <section class="year-section" aria-labelledby="year-heading">
         <div class="section-head">
           <h2 id="year-heading">The past year</h2>
-          <p class="legend" aria-hidden="true"><span class="legend-cell"></span>Not done <span class="legend-cell on"></span>Done</p>
         </div>
         <ol class="year-list" id="year-list"></ol>
         <details class="archived" id="archived" hidden>

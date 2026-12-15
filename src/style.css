@@ -710,7 +710,9 @@ h2:focus {
 .legend {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 6px;
+  margin: 10px 0 0;
   font-size: 12px;
   color: var(--muted);
 }
@@ -722,7 +724,7 @@ h2:focus {
 }
 .legend-cell.on {
   margin-left: 8px;
-  background: var(--accent);
+  background: var(--habit);
 }
 
 .year-list {
@@ -1253,5 +1255,86 @@ dialog form,
 @media (max-width: 420px) {
   .brand-date {
     display: none;
+  }
+}
+
+/* ---------- phone: every tap target at least 44 px (WCAG 2.5.5) ---------- */
+@media (max-width: 640px) {
+  .top-actions .ghost-btn,
+  .top-actions .primary-btn,
+  .top-actions .icon-btn {
+    height: 44px;
+  }
+  .top-actions .ghost-btn,
+  .top-actions .icon-btn,
+  .top-actions .primary-btn:not(:has(span:last-child:not([data-icon]))) {
+    min-width: 44px;
+  }
+  .icon-btn.small,
+  .icon-btn.tiny {
+    width: 44px;
+    height: 44px;
+  }
+  .chip-btn,
+  .ghost-btn.small {
+    min-height: 44px;
+  }
+  .week-nav {
+    gap: 4px;
+  }
+  .example-chip button {
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: 10px;
+  }
+  .year-actions {
+    gap: 4px;
+  }
+  /* The week as a grid: the habit's name on its own line, then seven day buttons as wide as the screen allows (about 47 px). */
+  .board,
+  .board thead,
+  .board tbody {
+    display: block;
+  }
+  .board thead tr,
+  .board tbody tr {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .board thead .col-habit,
+  .board thead .col-week {
+    display: none;
+  }
+  .board tbody th {
+    grid-column: 1 / -1;
+  }
+  .board tbody tr + tr th {
+    border-top: 1px solid var(--border);
+    margin-top: 6px;
+  }
+  .board tbody tr + tr td {
+    border-top: 0;
+  }
+  .habit-name {
+    min-height: 44px;
+  }
+  .toggle {
+    max-width: none;
+    height: 44px;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .board td {
+    padding-inline: 1px;
+  }
+  .board tbody td {
+    padding-block: 3px;
+  }
+}
+@media (max-width: 420px) {
+  .top-actions .primary-btn {
+    width: 44px;
   }
 }
