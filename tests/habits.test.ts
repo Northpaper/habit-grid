@@ -137,6 +137,14 @@ describe('weekly targets', () => {
     expect(weekProgress(habit(['2026-11-16', '2026-11-17']), today, 1)).toEqual({ count: 2, target: 7, met: false });
   });
 
+  it('asks a daily habit made mid-week only for the days since it was made', () => {
+    // 2026-11-18 is a Wednesday: the week from Monday 16th leaves five days (18th–22nd).
+    const fresh = habit(['2026-11-18'], 7, { createdAt: '2026-11-18' });
+    expect(weekProgress(fresh, today, 1)).toEqual({ count: 1, target: 5, met: false });
+    // A weekly target is left as it is.
+    expect(weekProgress(habit(['2026-11-18'], 3, { createdAt: '2026-11-18' }), today, 1).target).toBe(3);
+  });
+
   it('chooses days or weeks by the habit’s target', () => {
     expect(streakOf(habit([...threeAWeek], 3), today, 1)).toEqual({ current: 3, best: 3, unit: 'week' });
     expect(streakOf(habit(run('2026-11-15', 3)), today, 1)).toEqual({ current: 3, best: 3, unit: 'day' });

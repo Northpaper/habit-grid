@@ -568,6 +568,29 @@ h2:focus {
 .toggle.is-today[aria-pressed='false'] {
   background: color-mix(in oklab, var(--habit) 8%, var(--surface));
 }
+/* Days before the habit existed: not missed, only not yet part of it (still tickable for catching up). */
+.toggle.before[aria-pressed='false'] {
+  background: transparent;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--border) 70%, transparent);
+}
+.target-count {
+  display: none;
+}
+.target-count.met {
+  color: var(--habit);
+}
+.link-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--accent, var(--text));
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .toggle:disabled {
   background: transparent;
   border-style: dashed;
@@ -1147,8 +1170,8 @@ dialog form,
     display: none;
   }
   .top-actions .ghost-btn {
-    width: 40px;
-    padding: 0;
+    padding: 0 8px;
+    gap: 4px;
   }
   .top-actions .primary-btn {
     padding: 0 12px;
@@ -1179,6 +1202,10 @@ dialog form,
   }
   .week-cell {
     display: none;
+  }
+  .target-count {
+    display: inline;
+    font-variant-numeric: tabular-nums;
   }
   .habit-name {
     gap: 6px;
@@ -1214,11 +1241,8 @@ dialog form,
   .top-actions {
     gap: 2px;
   }
-  .top-actions .primary-btn span:last-child {
-    display: none;
-  }
   .top-actions .primary-btn {
-    width: 40px;
+    width: 44px;
     padding: 0;
   }
   .dot {
