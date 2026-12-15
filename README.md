@@ -1,5 +1,7 @@
 # Habit Grid
 
+![Habit Grid: this week's board, today's summary and a year-long history grid with its legend inside the card](docs/screenshot-light.png)
+
 Track your daily habits on one grid. Tick today, catch up on a day you forgot, and watch a year of history fill
 in for every habit.
 
