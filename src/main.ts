@@ -428,6 +428,7 @@ function renderYear(): void {
         const day = addDays(firstWeek, w * 7 + r);
         const cell = make('span', 'cell');
         if (diffDays(day, today) > 0) cell.classList.add('future');
+        else if (habit.createdAt && diffDays(day, habit.createdAt) < 0) cell.classList.add('before');
         else {
           const on = done.has(day);
           if (on) {
@@ -449,7 +450,7 @@ function renderYear(): void {
     // The key sits in the card, in this habit's own colour: each habit has its own, so one shared key would match only one.
     const legend = make('p', 'legend');
     legend.setAttribute('aria-hidden', 'true');
-    legend.append(make('span', 'legend-cell'), document.createTextNode('Not done'), make('span', 'legend-cell on'), document.createTextNode('Done'));
+    legend.append(make('span', 'legend-cell'), document.createTextNode('Not done'), make('span', 'legend-cell on'), document.createTextNode('Done'), make('span', 'legend-cell before'), document.createTextNode('Before you started'));
     wrap.append(months, body, legend);
     li.append(info, wrap);
     el.yearList.append(li);
