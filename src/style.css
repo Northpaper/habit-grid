@@ -16,15 +16,15 @@
   --chip-text: #7a4d00;
   --shadow: 0 1px 2px rgb(16 24 20 / 0.04), 0 6px 24px rgb(16 24 20 / 0.06);
   /* Eight calm colours made with Palette Lab: OKLCH, chroma about 0.12, lightness spread 0.50-0.60 so neighbours never tie.
-     Each is 3.3:1 or more against an empty cell and 4:1 or more under white text. */
+     Each is 3.8:1 or more against an empty cell and 4.6:1 or more under white text; amber, orange and rose are 11 or more apart in OKLab. */
   --c-violet: #5d57a4;
-  --c-blue: #3578b8;
-  --c-teal: #117878;
-  --c-green: #398b50;
-  --c-amber: #a1790c;
-  --c-orange: #a55725;
-  --c-rose: #b55967;
-  --c-pink: #8c467e;
+  --c-blue: #2a73b0;
+  --c-teal: #027c7c;
+  --c-green: #388447;
+  --c-amber: #847524;
+  --c-orange: #9c470d;
+  --c-rose: #be4262;
+  --c-pink: #7e3179;
   --s-violet: circle(50%);
   --s-blue: inset(8% round 2px);
   --s-teal: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
