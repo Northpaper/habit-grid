@@ -49,6 +49,12 @@ const COLOR_NAMES: Record<HabitColor, string> = {
   pink: 'Pink',
 };
 
+// A habit's colour is also a shape (--shape), so two habits are never told apart by colour alone.
+function setHabitColor(target: HTMLElement, color: HabitColor): void {
+  target.style.setProperty('--habit', `var(--c-${color})`);
+  target.style.setProperty('--shape', `var(--s-${color})`);
+}
+
 function newId(): string {
   try {
     if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID();
@@ -230,7 +236,7 @@ function renderBoard(): void {
   habits.forEach((habit, row) => {
     const tr = make('tr');
     tr.setAttribute('role', 'row');
-    tr.style.setProperty('--habit', `var(--c-${habit.color})`);
+    setHabitColor(tr, habit.color);
     const th = make('th', 'habit-cell');
     th.scope = 'row';
     th.setAttribute('role', 'rowheader');
@@ -346,7 +352,7 @@ function renderYear(): void {
 
   habits.forEach((habit, index) => {
     const li = make('li', 'card year-card');
-    li.style.setProperty('--habit', `var(--c-${habit.color})`);
+    setHabitColor(li, habit.color);
     const streak = streakOf(habit, today, store.weekStartsOn);
     const done = new Set(habit.done);
 
@@ -483,7 +489,7 @@ function renderArchived(): void {
   el.archivedList.replaceChildren();
   for (const habit of list) {
     const li = make('li');
-    li.style.setProperty('--habit', `var(--c-${habit.color})`);
+    setHabitColor(li, habit.color);
     const dot = make('span', 'dot');
     dot.setAttribute('aria-hidden', 'true');
     const name = make('span', 'archived-name', habit.name);
@@ -625,7 +631,7 @@ let editingId: string | null = null;
 (function buildSwatches() {
   for (const color of COLORS) {
     const label = make('label', 'swatch');
-    label.style.setProperty('--habit', `var(--c-${color})`);
+    setHabitColor(label, color);
     const input = make('input');
     input.type = 'radio';
     input.name = 'color';
